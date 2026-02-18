@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Web bitcrusher and downsampling effect">
+    <meta name="author" content="Héctor Uriel Navarro Díaz de León">
+    <title>Web Bitcrusher</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <header class="header">
+            <h1>WEB BITCRUSHER</h1>
+            <p class="status-indicator" id="statusText">STATUS: OFFLINE (CLICK TO BOOT)</p>
+        </header>
+
+        <section class="display-section">
+            <canvas id="oscilloscope"></canvas>
+        </section>
+
+        <section class="controls-section">
+            
+            <div class="panel transport-panel">
+                <label class="input-label" for="audioFile">LOAD AUDIO FILE</label>
+                <input type="file" id="audioFile" accept="audio/*" class="file-input"> 
+                
+                <div class="button-group">
+                    <button id="playBtn" class="btn primary-btn" disabled>PLAY</button>
+                    <button id="stopBtn" class="btn secondary-btn" disabled>STOP</button>
+                </div>
+            </div>
+
+            <div class="panel dsp-panel">
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label for="bitsControl">RESOLUTION (BITS)</label>
+                        <span id="bitsValue" class="val-display">16</span>
+                    </div>
+                    <input type="range" id="bitsControl" class="slider" min="1" max="16" step="1" value="16">
+                </div>
+                
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label for="samplesControl">DOWNSAMPLE FACTOR</label>
+                        <span id="samplesValue" class="val-display">1</span>
+                    </div>
+                    <input type="range" id="samplesControl" class="slider" min="1" max="50" step="1" value="1">
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
